@@ -60,6 +60,15 @@
 
             <article class="subscription-promo" id="home-subscription-promo" aria-live="polite"></article>
 
+            <button class="emergency-button" type="button" data-action="open-emergency" aria-label="Buka rute darurat ke rumah sakit hewan">
+              <span class="emergency-icon" aria-hidden="true">🚨</span>
+              <span>
+                <strong>Darurat</strong>
+                <small>Antar ke rumah sakit terdekat</small>
+              </span>
+              <b aria-hidden="true">›</b>
+            </button>
+
             <div class="section-heading">
               <h3>Layanan utama</h3>
               <button type="button" data-go="services">Lihat semua</button>
@@ -159,19 +168,26 @@
               </div>
               <div aria-hidden="true">🧑🏽‍⚕️</div>
             </div>
+            <section class="paid-doctor-section" id="paid-doctor-section" hidden>
+              <div class="section-heading">
+                <h3>Dokter yang sudah dibayar</h3>
+                <span>Sesi aktif</span>
+              </div>
+              <div class="paid-doctor-list" id="paid-doctor-list"></div>
+            </section>
             <div class="section-heading">
               <h3>Pilih dokter</h3>
               <button type="button">Tersedia 8</button>
             </div>
             <div class="doctor-list">
-              <article>
+              <article data-doctor-card="drh. Nadia Putri">
                 <div class="doctor-photo">👩🏻‍⚕️</div>
-                <div><h4>drh. Nadia Putri <span class="priority-badge" hidden>Prioritas</span></h4><p>Kucing & Anjing • 7 tahun</p><span>★ 4.9 • 1.2k konsultasi</span><span class="doctor-session-price">Chat Rp30.000/sesi</span></div>
+                <div><h4>drh. Nadia Putri <span class="priority-badge" hidden>Prioritas</span><span class="paid-doctor-badge" hidden>Sudah dibayar</span></h4><p>Kucing & Anjing • 7 tahun</p><span>★ 4.9 • 1.2k konsultasi</span><span class="doctor-session-price">Chat Rp30.000/sesi</span></div>
                 <button type="button" data-action="open-chat" data-doctor="drh. Nadia Putri" data-price="30000">Chat</button>
               </article>
-              <article>
+              <article data-doctor-card="drh. Raka Pratama">
                 <div class="doctor-photo alt">👨🏽‍⚕️</div>
-                <div><h4>drh. Raka Pratama <span class="priority-badge" hidden>Prioritas</span><span class="specialist-badge">Spesialis eksotis</span></h4><p>Hewan eksotis • 5 tahun</p><span>★ 4.8 • 860 konsultasi</span><span class="doctor-session-price">Chat Rp25.000/sesi</span></div>
+                <div><h4>drh. Raka Pratama <span class="priority-badge" hidden>Prioritas</span><span class="specialist-badge">Spesialis eksotis</span><span class="paid-doctor-badge" hidden>Sudah dibayar</span></h4><p>Hewan eksotis • 5 tahun</p><span>★ 4.8 • 860 konsultasi</span><span class="doctor-session-price">Chat Rp25.000/sesi</span></div>
                 <button type="button" data-action="open-chat" data-doctor="drh. Raka Pratama" data-price="25000" data-specialist="true">Khusus Plus/Premium</button>
               </article>
             </div>

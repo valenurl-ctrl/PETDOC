@@ -162,6 +162,36 @@ function updateSubscriptionSummary() {
   document.querySelectorAll(".priority-badge").forEach((badge) => {
     badge.hidden = !Subscription.canUse("priorityResponse", currentSubscription);
   });
+  renderPaidDoctors();
+}
+
+function renderPaidDoctors() {
+  const section = document.querySelector("#paid-doctor-section");
+  const list = document.querySelector("#paid-doctor-list");
+  if (!section || !list) return;
+  try {
+    const paidConsultations = subscriptionRepository.loadConsultations()
+      .filter((record) => record.paymentStatus === "dibayar")
+      .slice(0, 3);
+    section.hidden = paidConsultations.length === 0;
+    document.querySelectorAll("[data-doctor-card]").forEach((card) => {
+      const isPaid = paidConsultations.some((record) => record.doctorName === card.dataset.doctorCard);
+      const badge = card.querySelector(".paid-doctor-badge");
+      if (badge) badge.hidden = !isPaid;
+    });
+    list.innerHTML = paidConsultations.map((record) => `
+      <article class="paid-doctor-card">
+        <div class="doctor-photo${record.doctorName === "drh. Raka Pratama" ? " alt" : ""}">${record.doctorName === "drh. Raka Pratama" ? "👨🏽‍⚕️" : "👩🏻‍⚕️"}</div>
+        <span>
+          <strong>${escapeHTML(record.doctorName)}</strong>
+          <small>${Subscription.formatRupiah(record.sessionPrice || 0)} • ${Subscription.formatDate(record.consultedAt)}</small>
+        </span>
+        <span class="paid-status">Sudah dibayar</span>
+      </article>
+    `).join("");
+  } catch (error) {
+    section.hidden = true;
+  }
 }
 
 function planRank(planId) {
@@ -399,7 +429,7 @@ async function completeMockPayment(planId) {
   }
 }
 
-function openConsultationResultForm(doctorName, accessNote, sessionPrice) {
+function openConsultationResultForm(doctorName, accessNote, sessionPrice, paymentStatus = "termasuk_paket") {
   const pet = pets[activePetIndex];
   const plus = Subscription.PLANS.plus;
   const premium = Subscription.PLANS.premium;
@@ -437,6 +467,8 @@ function openConsultationResultForm(doctorName, accessNote, sessionPrice) {
       doctorName,
       diagnosis: document.querySelector("#consult-diagnosis").value.trim(),
       quotedPrices,
+      sessionPrice,
+      paymentStatus,
       consultedAt: new Date().toISOString()
     };
     try {
@@ -529,7 +561,8 @@ async function payForConsultationSession(doctorName, sessionPrice) {
     openConsultationResultForm(
       doctorName,
       `Pembayaran ${Subscription.formatRupiah(payment.amount)} berhasil (simulasi).`,
-      price
+      price,
+      "dibayar"
     );
   } catch (error) {
     openModal(`
@@ -570,7 +603,40 @@ function renderTransportScreen() {
   }
 }
 
-function openTransportBookingForm() {
+function openEmergencyModal() {
+  openModal(`
+    <h2 id="modal-title">Bantuan darurat</h2>
+    <p>Pilih rumah sakit atau klinik hewan terdekat untuk Milo.</p>
+    <div class="clinic-list">
+      <button class="clinic-option" type="button" data-action="select-emergency-clinic" data-clinic="Rumah Sakit Hewan 24 Jam">
+        <span class="clinic-option-icon">🏥</span>
+        <span><strong>Rumah Sakit Hewan 24 Jam</strong><small>0.8 km • Buka 24 jam • estimasi 12 menit</small></span>
+        <b>›</b>
+      </button>
+      <button class="clinic-option" type="button" data-action="select-emergency-clinic" data-clinic="Klinik Hewan Sehat">
+        <span class="clinic-option-icon">🩺</span>
+        <span><strong>Klinik Hewan Sehat</strong><small>1.2 km • Buka sampai 22.00 • estimasi 18 menit</small></span>
+        <b>›</b>
+      </button>
+      <button class="clinic-option" type="button" data-action="select-emergency-clinic" data-clinic="Rumah Sakit Anabul Care">
+        <span class="clinic-option-icon">🚑</span>
+        <span><strong>Rumah Sakit Anabul Care</strong><small>2.1 km • Gawat darurat • estimasi 25 menit</small></span>
+        <b>›</b>
+      </button>
+    </div>
+  `);
+}
+
+function startEmergencyRoute(emergencyDestination) {
+  closeModal();
+  showScreen("transport");
+  document.querySelector("#transport-destination").textContent = emergencyDestination;
+  document.querySelector("#transport-map-destination-label").textContent = emergencyDestination;
+  openTransportBookingForm(emergencyDestination);
+  document.querySelector("#transport-destination-input").focus();
+}
+
+function openTransportBookingForm(defaultDestination = "") {
   const transportFree = Subscription.getEntitlements(currentSubscription).transportFree;
   const transportPrice = Subscription.calculateTransportPrice(TRANSPORT_EXAMPLE_PRICE, currentSubscription);
   const petOptions = pets.map((pet) =>
@@ -588,7 +654,7 @@ function openTransportBookingForm() {
       <label for="transport-pickup-input">Alamat jemput</label>
       <input id="transport-pickup-input" value="Rumah Alief" required>
       <label for="transport-destination-input">Tujuan pengantaran</label>
-      <input id="transport-destination-input" placeholder="Contoh: Klinik Hewan Sehat" required>
+      <input id="transport-destination-input" value="${escapeHTML(defaultDestination)}" placeholder="Contoh: Klinik Hewan Sehat" required>
       <div class="form-grid">
         <div>
           <label for="transport-date">Tanggal jemput</label>
@@ -857,6 +923,10 @@ document.addEventListener("click", (event) => {
     openTransportBookingForm();
   } else if (actionButton.dataset.action === "retry-transport") {
     renderTransportScreen();
+  } else if (actionButton.dataset.action === "open-emergency") {
+    openEmergencyModal();
+  } else if (actionButton.dataset.action === "select-emergency-clinic") {
+    startEmergencyRoute(actionButton.dataset.clinic);
   } else if (actionButton.dataset.action === "payment-done") {
     closeModal();
     showScreen("benefits");
