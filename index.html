@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Mockup aplikasi PETDOC ANABUL untuk layanan kesehatan dan perawatan hewan peliharaan.">
+  <title>PETDOC ANABUL - Mockup Aplikasi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Nunito:wght@700;800&display=display" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="presentation">
+    <section class="phone-stage" aria-label="Pratinjau aplikasi">
+      <div class="phone-shell">
+        <div class="phone-top">
+          <span>09:41</span>
+          <div class="status-icons" aria-hidden="true">
+            <span>▮▮▮</span>
+            <span>⌁</span>
+            <span>▰</span>
+          </div>
+        </div>
+
+        <div class="app-content">
+          <section class="screen active" id="home-screen" data-screen="home">
+            <header class="app-header">
+              <div>
+                <p>Selamat pagi,</p>
+                <h2>Alief <span aria-hidden="true">👋</span></h2>
+              </div>
+              <button class="icon-button notification-button" type="button" aria-label="Lihat notifikasi">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                <span class="notification-dot"></span>
+              </button>
+            </header>
+
+            <div class="pet-card">
+              <div class="pet-avatar">🐱</div>
+              <div class="pet-details">
+                <p>HEWAN PELIHARAAN</p>
+                <h3>Milo</h3>
+                <span>Kucing • 2 tahun</span>
+              </div>
+              <button class="pet-switch" type="button" aria-label="Tambah hewan peliharaan">+</button>
+            </div>
+
+            <section class="hero-card">
+              <div>
+                <p>Butuh bantuan?</p>
+                <h3>Konsultasi dengan dokter hewan sekarang.</h3>
+                <button type="button" class="primary-button" data-action="open-consultation">Mulai konsultasi <span>→</span></button>
+              </div>
+              <div class="doctor-illustration" aria-hidden="true">
+                <div class="doctor-head">👩🏻‍⚕️</div>
+                <div class="doctor-body"></div>
+              </div>
+            </section>
+
+            <article class="subscription-promo" id="home-subscription-promo" aria-live="polite"></article>
+
+            <div class="section-heading">
+              <h3>Layanan utama</h3>
+              <button type="button" data-go="services">Lihat semua</button>
+            </div>
+
+            <div class="quick-grid">
+              <button type="button" data-go="consult">
+                <span class="quick-icon coral">💬</span>
+                <strong>Konsultasi</strong>
+                <small>Chat dokter</small>
+              </button>
+              <button type="button" data-action="open-complaint">
+                <span class="quick-icon yellow">🩺</span>
+                <strong>Keluhan</strong>
+                <small>Laporkan gejala</small>
+              </button>
+              <button type="button" data-go="articles">
+                <span class="quick-icon mint">📖</span>
+                <strong>Edukasi</strong>
+                <small>Artikel sehat</small>
+              </button>
+              <button type="button" data-go="reminders">
+                <span class="quick-icon blue">🔔</span>
+                <strong>Pengingat</strong>
+                <small>Jadwal perawatan</small>
+              </button>
+            </div>
+
+            <div class="section-heading schedule-heading">
+              <h3>Jadwal terdekat</h3>
+              <button type="button" data-go="reminders">Detail</button>
+            </div>
+            <article class="schedule-card">
+              <div class="date-box"><strong>18</strong><span>DES</span></div>
+              <div>
+                <span class="status-pill">Vaksinasi</span>
+                <h4>Vaksin Rabies Milo</h4>
+                <p>09:30 • Klinik Hewan Sehat</p>
+              </div>
+              <button type="button" aria-label="Buka jadwal">›</button>
+            </article>
+          </section>
+
+          <section class="screen" id="services-screen" data-screen="services">
+            <header class="screen-header">
+              <button class="back-button" type="button" data-go="home" aria-label="Kembali">‹</button>
+              <h2>Layanan PETDOC</h2>
+              <span></span>
+            </header>
+            <p class="screen-intro">Pilih layanan yang dibutuhkan untuk hewan peliharaanmu.</p>
+            <div class="service-stack">
+              <button type="button" data-go="consult">
+                <span class="service-icon coral">💬</span>
+                <span><strong>Konsultasi Hewan</strong><small>Chat atau video call dengan dokter</small></span>
+                <b>›</b>
+              </button>
+              <button type="button" data-action="open-complaint">
+                <span class="service-icon yellow">🩺</span>
+                <span><strong>Laporkan Keluhan</strong><small>Ceritakan gejala hewanmu</small></span>
+                <b>›</b>
+              </button>
+              <button type="button" data-go="articles">
+                <span class="service-icon mint">📖</span>
+                <span><strong>Informasi Kesehatan</strong><small>Artikel dan tips perawatan</small></span>
+                <b>›</b>
+              </button>
+              <button type="button" data-go="reminders">
+                <span class="service-icon blue">🔔</span>
+                <span><strong>Pengingat Perawatan</strong><small>Vaksin, obat, dan pemeriksaan</small></span>
+                <b>›</b>
+              </button>
+              <button type="button" data-go="locations">
+                <span class="service-icon purple">📍</span>
+                <span><strong>Cari Layanan</strong><small>Dokter, klinik, dan pet shop</small></span>
+                <b>›</b>
+              </button>
+              <button type="button" data-go="transport">
+                <span class="service-icon blue">🚗</span>
+                <span><strong>Antar Jemput Hewan</strong><small>Atur tujuan dan pantau perjalanan</small></span>
+                <b>›</b>
+              </button>
+            </div>
+          </section>
+
+          <section class="screen" id="consult-screen" data-screen="consult">
+            <header class="screen-header">
+              <button class="back-button" type="button" data-go="home" aria-label="Kembali">‹</button>
+              <h2>Konsultasi</h2>
+              <button class="icon-button" type="button" aria-label="Cari dokter">⌕</button>
+            </header>
+            <div class="doctor-banner">
+              <div>
+                <span class="online-pill">● Dokter tersedia</span>
+                <h3>Konsultasi cepat dengan dokter hewan.</h3>
+                <p id="consult-price">Tarif chat sesuai rating dokter</p>
+                <p class="consult-plan-note" id="consult-plan-note" aria-live="polite">Gunakan kuota terlebih dahulu; tarif setelahnya mengikuti rating dokter.</p>
+              </div>
+              <div aria-hidden="true">🧑🏽‍⚕️</div>
+            </div>
+            <div class="section-heading">
+              <h3>Pilih dokter</h3>
+              <button type="button">Tersedia 8</button>
+            </div>
+            <div class="doctor-list">
+              <article>
+                <div class="doctor-photo">👩🏻‍⚕️</div>
+                <div><h4>drh. Nadia Putri <span class="priority-badge" hidden>Prioritas</span></h4><p>Kucing & Anjing • 7 tahun</p><span>★ 4.9 • 1.2k konsultasi</span><span class="doctor-session-price">Chat Rp30.000/sesi</span></div>
+                <button type="button" data-action="open-chat" data-doctor="drh. Nadia Putri" data-price="30000">Chat</button>
+              </article>
+              <article>
+                <div class="doctor-photo alt">👨🏽‍⚕️</div>
+                <div><h4>drh. Raka Pratama <span class="priority-badge" hidden>Prioritas</span><span class="specialist-badge">Spesialis eksotis</span></h4><p>Hewan eksotis • 5 tahun</p><span>★ 4.8 • 860 konsultasi</span><span class="doctor-session-price">Chat Rp25.000/sesi</span></div>
+                <button type="button" data-action="open-chat" data-doctor="drh. Raka Pratama" data-price="25000" data-specialist="true">Khusus Plus/Premium</button>
+              </article>
+            </div>
+          </section>
+
+          <section class="screen" id="articles-screen" data-screen="articles">
+            <header class="screen-header">
+              <button class="back-button" type="button" data-go="home" aria-label="Kembali">‹</button>
+              <h2>Informasi Kesehatan</h2>
+              <span></span>
+            </header>
+            <div class="search-box"><span>⌕</span><input type="search" placeholder="Cari artikel atau tips..." aria-label="Cari artikel"></div>
+            <div class="category-pills">
+              <button class="active" type="button">Untukmu</button>
+              <button type="button">Kucing</button>
+              <button type="button">Anjing</button>
+              <button type="button">Eksotis</button>
+            </div>
+            <article class="featured-article">
+              <div class="article-art">🐈 <span>5 MENIT</span></div>
+              <p>PERAWATAN KUCING</p>
+              <h3>5 tanda kucingmu perlu diperiksakan ke dokter</h3>
+              <button type="button">Baca artikel →</button>
+            </article>
+            <div class="article-list">
+              <article><div>🥣</div><span><small>NUTRISI</small><h4>Porsi makan ideal untuk kucing dewasa</h4><p>3 menit baca</p></span></article>
+              <article><div>🧼</div><span><small>GROOMING</small><h4>Cara menjaga bulu agar tetap sehat</h4><p>4 menit baca</p></span></article>
+            </div>
+          </section>
+
+          <section class="screen" id="reminders-screen" data-screen="reminders">
+            <header class="screen-header">
+              <button class="back-button" type="button" data-go="home" aria-label="Kembali">‹</button>
+              <h2>Pengingat Perawatan</h2>
+              <button class="add-button" type="button" aria-label="Tambah pengingat">+</button>
+            </header>
+            <div class="calendar-strip">
+              <button type="button"><span>MIN</span><strong>14</strong></button>
+              <button type="button"><span>SEN</span><strong>15</strong></button>
+              <button type="button"><span>SEL</span><strong>16</strong></button>
+              <button class="active" type="button"><span>RAB</span><strong>17</strong></button>
+              <button type="button"><span>KAM</span><strong>18</strong></button>
+            </div>
+            <div class="section-heading"><h3>Jadwal hari ini</h3><span>2 kegiatan</span></div>
+            <div class="timeline">
+              <div class="time-label">09:30</div>
+              <article class="timeline-card yellow-card"><span>💊</span><div><small>OBAT</small><h4>Vitamin Milo</h4><p>1 tablet setelah makan</p></div><button type="button">✓</button></article>
+              <div class="time-label">16:00</div>
+              <article class="timeline-card blue-card"><span>🪮</span><div><small>PERAWATAN</small><h4>Sisir bulu Milo</h4><p>Durasi sekitar 15 menit</p></div><button type="button">○</button></article>
+            </div>
+            <div class="tip-card"><span>💡</span><p><strong>Tips PETDOC</strong><br>Aktifkan notifikasi agar jadwal tidak terlewat.</p></div>
+          </section>
+
+          <section class="screen" id="locations-screen" data-screen="locations">
+            <header class="screen-header">
+              <button class="back-button" type="button" data-go="home" aria-label="Kembali">‹</button>
+              <h2>Cari Layanan</h2>
+              <button class="icon-button" type="button" aria-label="Filter">≡</button>
+            </header>
+            <div class="search-box"><span>⌕</span><input type="search" placeholder="Cari klinik atau pet shop..." aria-label="Cari layanan"></div>
+            <div class="map-card">
+              <div class="map-road road-one"></div>
+              <div class="map-road road-two"></div>
+              <div class="map-pin main-pin">⌂</div>
+              <div class="map-pin pin-one">+</div>
+              <div class="map-pin pin-two">+</div>
+              <div class="location-bubble">Lokasi kamu</div>
+            </div>
+            <div class="section-heading"><h3>Terdekat dari kamu</h3><button type="button">Lihat peta</button></div>
+            <article class="location-card">
+              <div class="clinic-icon">🏥</div>
+              <div><h4>Klinik Hewan Sehat</h4><p>★ 4.9 • 1.2 km • Buka</p><span>Klinik dokter hewan</span></div>
+              <button type="button">Rute</button>
+            </article>
+          </section>
+
+          <section class="screen" id="profile-screen" data-screen="profile">
+            <header class="screen-header">
+              <button class="back-button" type="button" data-go="home" aria-label="Kembali">‹</button>
+              <h2>Profil</h2>
+              <span></span>
+            </header>
+            <div class="profile-card">
+              <div class="profile-avatar">A</div>
+              <div><h3>Alief</h3><p>Pengguna PETDOC</p></div>
+            </div>
+            <div class="section-heading"><h3>Akun dan layanan</h3></div>
+            <div class="service-stack profile-menu">
+              <button type="button" data-go="subscription"><span class="service-icon mint">🌿</span><span><strong>Langganan</strong><small>Lihat dan pilih paket</small></span><b>›</b></button>
+              <button type="button" data-go="benefits"><span class="service-icon yellow">✨</span><span><strong>Keuntungan Langgananku</strong><small>Status dan keuntungan aktif</small></span><b>›</b></button>
+            </div>
+          </section>
+
+          <section class="screen" id="subscription-screen" data-screen="subscription">
+            <header class="screen-header">
+              <button class="back-button" type="button" data-go="profile" aria-label="Kembali">‹</button>
+              <h2>Langganan</h2>
+              <span></span>
+            </header>
+            <p class="screen-intro">Plus aktif 1 bulan dan Premium 3 bulan. Harga final mengikuti hasil konsultasi dokter umum online.</p>
+            <div class="quote-status" id="subscription-quote-status" aria-live="polite"></div>
+            <div class="plan-list" id="plan-list" aria-live="polite"></div>
+            <section class="comparison">
+              <h3>Bandingkan keuntungan</h3>
+              <div class="comparison-table-wrap">
+                <table>
+                  <thead><tr><th>Fitur</th><th>Gratis</th><th>Plus</th><th>Premium</th></tr></thead>
+                  <tbody id="comparison-body"></tbody>
+                </table>
+              </div>
+            </section>
+          </section>
+
+          <section class="screen" id="benefits-screen" data-screen="benefits">
+            <header class="screen-header">
+              <button class="back-button" type="button" data-go="profile" aria-label="Kembali">‹</button>
+              <h2>Keuntungan Langgananku</h2>
+              <span></span>
+            </header>
+            <div id="benefits-content" aria-live="polite"></div>
+          </section>
+
+          <section class="screen" id="transport-screen" data-screen="transport">
+            <header class="screen-header">
+              <button class="back-button" type="button" data-go="services" aria-label="Kembali">‹</button>
+              <h2>Antar Jemput Hewan</h2>
+              <span></span>
+            </header>
+            <p class="screen-intro">Lihat rute perjalanan dan jadwalkan antar jemput hewanmu.</p>
+            <div class="transport-status" id="transport-status" aria-live="polite"></div>
+            <div class="transport-map" role="img" aria-label="Pratinjau peta rute antar jemput simulasi">
+              <div class="map-grid"></div>
+              <div class="transport-road transport-road-one"></div>
+              <div class="transport-road transport-road-two"></div>
+              <div class="route-line"></div>
+              <div class="route-pin pickup-pin">⌂</div>
+              <div class="route-pin destination-pin">🏥</div>
+              <div class="vehicle-marker" aria-hidden="true">🚗</div>
+              <div class="map-caption"><span class="live-dot"></span> Peta real-time • simulasi</div>
+              <div class="map-label pickup-label" id="transport-map-pickup-label">Rumah Alief</div>
+              <div class="map-label destination-label" id="transport-map-destination-label">Klinik Hewan Sehat</div>
+            </div>
+            <div class="transport-route-card">
+              <div class="route-step"><span>●</span><div><small>JEMPUT</small><strong id="transport-pickup">Rumah Alief</strong></div></div>
+              <div class="route-connector"></div>
+              <div class="route-step"><span>●</span><div><small>TUJUAN</small><strong id="transport-destination">Klinik Hewan Sehat</strong></div></div>
+              <p class="transport-map-note">Tampilan peta ini adalah simulasi visual. Lokasi kendaraan nyata belum terhubung.</p>
+            </div>
+            <button class="submit-button transport-book-button" type="button" data-action="book-transport">Jadwalkan antar jemput</button>
+            <section class="transport-history-section">
+              <h3>Permintaan terakhir</h3>
+              <div id="transport-history"></div>
+            </section>
+          </section>
+        </div>
+
+        <nav class="bottom-nav" aria-label="Navigasi utama">
+          <button class="active" type="button" data-go="home"><span>⌂</span><small>Beranda</small></button>
+          <button type="button" data-go="services"><span>▦</span><small>Layanan</small></button>
+          <button type="button" data-go="consult"><span>◉</span><small>Konsultasi</small></button>
+          <button type="button" data-go="reminders"><span>♧</span><small>Pengingat</small></button>
+          <button type="button" data-go="profile"><span>○</span><small>Profil</small></button>
+        </nav>
+      </div>
+
+      <div class="screen-tabs" aria-label="Pilih layar mockup">
+        <button class="active" type="button" data-go="home">Beranda</button>
+        <button type="button" data-go="consult">Konsultasi</button>
+        <button type="button" data-go="articles">Edukasi</button>
+        <button type="button" data-go="reminders">Pengingat</button>
+        <button type="button" data-go="locations">Layanan</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="modal-backdrop" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" type="button" aria-label="Tutup">×</button>
+      <div id="modal-content"></div>
+    </section>
+  </div>
+
+  <script src="subscription.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
